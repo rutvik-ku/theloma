@@ -92,8 +92,6 @@ export const StorySection: React.FC = () => {
               <span className="text-[11px] font-medium tracking-[0.22em] uppercase text-terracotta-deep">
                 Cafe &amp; Kitchen
               </span>
-              <span className="text-ink-muted/40">·</span>
-              <span className="text-[12.5px] text-ink-muted">Avg {CAFE_INFO.avgCost}</span>
             </div>
           </motion.div>
         </div>

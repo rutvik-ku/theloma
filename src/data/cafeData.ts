@@ -16,7 +16,6 @@ export const CAFE_INFO = {
   closeHour: 23,
   rating: '4.4',
   reviewCount: 92,
-  avgCost: '₹400–600 per person',
   taglineLine1: 'Life happens.',
   taglineLine2: 'Coffee helps.',
   mapsUrl: 'https://maps.app.goo.gl/3XcPiyuu1FEtzE887',
