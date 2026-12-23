@@ -236,7 +236,7 @@ export const ReservationForm: React.FC<ReservationFormProps> = ({
         <input
           id={`${compact ? 'modal-' : ''}res-note`}
           type="text"
-          placeholder="Jain / Vegan preference, birthday table, quiet corner…"
+          placeholder="Jain, Vegan, birthday, quiet corner…"
           value={form.note}
           onChange={(e) => setForm({ ...form, note: e.target.value })}
           className={inputBase}

@@ -5,16 +5,12 @@ import { CAFE_INFO, CAFE_PHOTOS, type CafePhoto } from '../data/cafeData';
 
 const GALLERY_ROWS: (1 | 2 | 3)[] = [1, 2, 3];
 
-function preloadImage(src: string) {
-  const img = new Image();
-  img.decoding = 'async';
-  img.src = src;
-}
-
 export const SpacesTour: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [loadedLgSrcs, setLoadedLgSrcs] = useState<Record<string, boolean>>({});
 
   const activePhoto = activeIndex !== null ? CAFE_PHOTOS[activeIndex] : null;
+  const isLgLoaded = activePhoto ? Boolean(loadedLgSrcs[activePhoto.lightboxImage]) : false;
 
   const handleClose = useCallback(() => setActiveIndex(null), []);
 
@@ -30,9 +26,18 @@ export const SpacesTour: React.FC = () => {
 
   const preloadAround = useCallback((index: number) => {
     const total = CAFE_PHOTOS.length;
-    preloadImage(CAFE_PHOTOS[index].lightboxImage);
-    preloadImage(CAFE_PHOTOS[(index + 1) % total].lightboxImage);
-    preloadImage(CAFE_PHOTOS[(index - 1 + total) % total].lightboxImage);
+    [index, (index + 1) % total, (index - 1 + total) % total].forEach((i) => {
+      const src = CAFE_PHOTOS[i].lightboxImage;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        setLoadedLgSrcs((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+      };
+      img.src = src;
+      if (img.complete && img.naturalWidth > 0) {
+        setLoadedLgSrcs((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+      }
+    });
   }, []);
 
   useEffect(() => {
@@ -228,15 +233,31 @@ export const SpacesTour: React.FC = () => {
 
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="relative flex items-center justify-center max-h-full max-w-[calc(100%-6rem)] bg-[#2A2521]"
+                style={{ aspectRatio: `${activePhoto.aspectRatio}` }}
+                className="relative h-full max-h-[75vh] max-w-[calc(100%-6rem)] bg-[#2A2521] shadow-2xl overflow-hidden"
               >
+                {/* Instant cached grid thumbnail underneath — zero blank flash */}
+                <img
+                  src={activePhoto.image}
+                  alt={activePhoto.alt}
+                  loading="eager"
+                  decoding="sync"
+                  className="h-full w-full object-cover object-center"
+                />
+                {/* High-res lightbox image crossfades seamlessly once decoded */}
                 <img
                   key={activePhoto.id}
                   src={activePhoto.lightboxImage}
                   alt={activePhoto.alt}
                   loading="eager"
-                  decoding="sync"
-                  className="max-h-[75vh] max-w-full object-contain shadow-2xl"
+                  decoding="async"
+                  onLoad={() => {
+                    const src = activePhoto.lightboxImage;
+                    setLoadedLgSrcs((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+                  }}
+                  className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ease-ceramic ${
+                    isLgLoaded ? 'opacity-100' : 'opacity-0'
+                  }`}
                 />
               </div>
 

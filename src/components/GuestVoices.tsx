@@ -80,12 +80,12 @@ export const GuestVoices: React.FC = () => {
           {GUEST_QUOTES.map((item, idx) => (
             <motion.figure
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{
-                duration: 0.75,
-                delay: idx * 0.1,
+                duration: 0.4,
+                delay: idx * 0.04,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={`flex flex-col justify-between ${

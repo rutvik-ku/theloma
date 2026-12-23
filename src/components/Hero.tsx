@@ -161,12 +161,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenReserve }) => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="inline-flex items-center gap-2.5 rounded-full border border-ink-cream/25 bg-espresso/30 backdrop-blur-sm px-4 py-2 text-[11.5px] tracking-[0.06em] text-ink-cream/90"
+          transition={{ delay: 0.45, duration: 0.65 }}
+          className="inline-flex items-center gap-2.5 rounded-full border border-[#F7F1E8]/30 bg-[#1F1B18]/75 backdrop-blur-md px-4 py-2 text-[11.5px] font-medium tracking-[0.06em] text-[#F7F1E8] shadow-[0_4px_16px_rgba(0,0,0,0.22)]"
         >
           <span
-            className={`h-2 w-2 rounded-full ${
-              status.isOpen ? 'bg-[#8FAE7A]' : 'bg-bronze-light'
+            className={`h-2 w-2 rounded-full shrink-0 ${
+              status.isOpen ? 'bg-[#7FB069]' : 'bg-[#E5B87A]'
             }`}
           />
           <span>{status.label}</span>
