@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Clock, Leaf, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Clock, Instagram, Leaf, MapPin, Phone } from 'lucide-react';
 import { CAFE_INFO } from '../data/cafeData';
 import { ReservationForm } from './ReservationForm';
 
@@ -99,6 +99,23 @@ export const ReserveVisit: React.FC = () => {
                       className="text-ink-cream hover:text-bronze-light transition-colors tabular-nums"
                     >
                       {CAFE_INFO.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <Instagram className="h-4 w-4 stroke-[1.5] text-bronze-light shrink-0 mt-1" />
+                  <div>
+                    <p className="text-[10.5px] uppercase tracking-[0.18em] text-ink-cream/55 mb-0.5">
+                      Instagram
+                    </p>
+                    <a
+                      href={CAFE_INFO.instagramUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-ink-cream hover:text-bronze-light transition-colors"
+                    >
+                      {CAFE_INFO.instagramLabel}
                     </a>
                   </div>
                 </div>

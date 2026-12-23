@@ -85,10 +85,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReserve }) => {
               <span>{CAFE_INFO.phoneDisplay}</span>
             </a>
 
-            <div className="flex items-center gap-3 text-[13.5px] font-light text-ink-cream/65">
-              <Instagram className="h-4 w-4 stroke-[1.5] shrink-0 text-bronze-light/75" />
+            <a
+              href={CAFE_INFO.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 text-[13.5px] font-light text-ink-cream/80 hover:text-bronze-light transition-colors"
+            >
+              <Instagram className="h-4 w-4 stroke-[1.5] shrink-0 text-bronze-light" />
               <span>{CAFE_INFO.instagramLabel}</span>
-            </div>
+            </a>
 
             <div className="pt-2 text-[12.5px] text-ink-cream/65">
               <span className="uppercase tracking-[0.14em] text-ink-cream/45 mr-2">Hours</span>

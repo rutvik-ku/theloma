@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MapPin, Menu, Phone, X } from 'lucide-react';
+import { Instagram, MapPin, Menu, Phone, X } from 'lucide-react';
 import { LomaLogo } from './LomaLogo';
 import { CAFE_INFO } from '../data/cafeData';
 
@@ -189,6 +189,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReserve }) => {
                 >
                   <Phone className="h-4 w-4 stroke-[1.5]" />
                   <span className="tabular-nums">{CAFE_INFO.phoneDisplay}</span>
+                </a>
+                <a
+                  href={CAFE_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2.5 text-ink-dark hover:text-terracotta-deep transition-colors"
+                >
+                  <Instagram className="h-4 w-4 stroke-[1.5]" />
+                  <span>{CAFE_INFO.instagramLabel}</span>
                 </a>
                 <a
                   href={CAFE_INFO.mapsUrl}

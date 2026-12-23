@@ -20,7 +20,8 @@ export const CAFE_INFO = {
   taglineLine1: 'Life happens.',
   taglineLine2: 'Coffee helps.',
   mapsUrl: 'https://maps.app.goo.gl/3XcPiyuu1FEtzE887',
-  instagramLabel: '@theloma.pune (ready to link)',
+  instagramLabel: '@thelomacafeandkitchen',
+  instagramUrl: 'https://www.instagram.com/thelomacafeandkitchen/',
 };
 
 export const STORY_HIGHLIGHTS = [
