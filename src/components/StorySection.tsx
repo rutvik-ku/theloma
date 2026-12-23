@@ -28,7 +28,9 @@ export const StorySection: React.FC = () => {
                 />
                 <div className="relative z-10 overflow-hidden rounded-t-full aspect-[4/5] w-full bg-beverages-bg">
                   <img
-                    src="/images/real-mezzanine.png"
+                    src="/images/real-mezzanine.webp"
+                    loading="eager"
+                    decoding="async"
                     alt="Mezzanine seating at The Loma with macramé plants and sage-green cane chairs"
                     className="h-full w-full object-cover object-center transition-transform duration-700 ease-ceramic hover:scale-105"
                   />

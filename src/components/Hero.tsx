@@ -56,22 +56,31 @@ export const Hero: React.FC<HeroProps> = ({ onOpenReserve }) => {
         className="absolute inset-0 -top-6 -bottom-10 will-change-transform"
       >
         <img
-          src="/images/hero-main-hall.jpg"
+          src="/images/hero-main-hall.webp"
+          loading="eager"
+          decoding="async"
           alt="The Loma double-height warm lime-wash cafe interior with rattan pendant lights and terracotta ceramic plates"
           className="h-full w-full object-cover object-center"
         />
       </motion.div>
 
-      {/* Organic seamless espresso gradient vignette — zero boxes behind text */}
+      {/* Organic seamless espresso gradient vignette — deepened on mobile so white text stays AA+ over glowing pendants */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none sm:hidden"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(31,27,24,0.72) 0%, rgba(31,27,24,0.62) 45%, rgba(31,27,24,0.78) 100%)',
+        }}
+      />
+      <div
+        className="absolute inset-0 pointer-events-none hidden sm:block"
         style={{
           background:
             'linear-gradient(90deg, rgba(31,27,24,0.88) 0%, rgba(31,27,24,0.62) 42%, rgba(31,27,24,0.18) 78%, rgba(31,27,24,0.08) 100%)',
         }}
       />
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none hidden sm:block"
         style={{
           background:
             'linear-gradient(180deg, rgba(31,27,24,0.46) 0%, rgba(31,27,24,0.0) 28%, rgba(31,27,24,0.0) 64%, rgba(31,27,24,0.72) 100%)',
@@ -91,11 +100,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenReserve }) => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-4 mb-6"
+            className="flex items-start sm:items-center gap-3.5 sm:gap-4 mb-6"
           >
-            <span className="h-px w-10 bg-bronze-light/80" aria-hidden="true" />
-            <span className="text-[11px] font-medium tracking-[0.24em] uppercase text-ink-cream/85">
-              Pure Vegetarian &nbsp;·&nbsp; Market Yard, Pune
+            <span className="h-px w-8 sm:w-10 mt-2 sm:mt-0 shrink-0 bg-bronze-light/80" aria-hidden="true" />
+            <span className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2.5 text-[10.5px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.24em] uppercase text-ink-cream/90 leading-snug">
+              <span className="whitespace-nowrap">Pure Vegetarian</span>
+              <span className="hidden sm:inline text-ink-cream/55" aria-hidden="true">·</span>
+              <span className="whitespace-nowrap">Market Yard, Pune</span>
             </span>
           </motion.div>
 

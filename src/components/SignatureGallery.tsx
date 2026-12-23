@@ -59,8 +59,11 @@ export const SignatureGallery: React.FC<SignatureGalleryProps> = ({ onJumpToMenu
                     <img
                       src={item.image}
                       alt={item.alt}
-                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-ceramic group-hover:scale-105"
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center brightness-[0.98] contrast-[1.03] saturate-[1.04] sepia-[0.06] transition-transform duration-700 ease-ceramic group-hover:scale-105"
                     />
+                    <div className="pointer-events-none absolute inset-0 bg-[#B85A3A]/[0.04] mix-blend-multiply" />
                     <div className="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/12 transition-colors duration-500" />
                     <span className="absolute top-4 right-4 h-9 w-9 rounded-full bg-cream/90 text-espresso flex items-center justify-center opacity-0 translate-y-1 transition-all duration-300 ease-ceramic group-hover:opacity-100 group-hover:translate-y-0">
                       <ArrowUpRight className="h-4 w-4 stroke-[1.5]" />

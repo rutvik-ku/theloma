@@ -5,6 +5,12 @@ import { CAFE_INFO, CAFE_PHOTOS, type CafePhoto } from '../data/cafeData';
 
 const GALLERY_ROWS: (1 | 2 | 3)[] = [1, 2, 3];
 
+function preloadImage(src: string) {
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = src;
+}
+
 export const SpacesTour: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -22,8 +28,16 @@ export const SpacesTour: React.FC = () => {
     setActiveIndex((prev) => (prev === null ? null : (prev + 1) % CAFE_PHOTOS.length));
   }, []);
 
+  const preloadAround = useCallback((index: number) => {
+    const total = CAFE_PHOTOS.length;
+    preloadImage(CAFE_PHOTOS[index].lightboxImage);
+    preloadImage(CAFE_PHOTOS[(index + 1) % total].lightboxImage);
+    preloadImage(CAFE_PHOTOS[(index - 1 + total) % total].lightboxImage);
+  }, []);
+
   useEffect(() => {
     if (activeIndex === null) return;
+    preloadAround(activeIndex);
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') handleClose();
@@ -35,7 +49,7 @@ export const SpacesTour: React.FC = () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [activeIndex, handleClose, handlePrev, handleNext]);
+  }, [activeIndex, handleClose, handlePrev, handleNext, preloadAround]);
 
   // Mobile ordering: 3 full-width landscapes paired cleanly with 4 two-up portrait pairs (zero orphans)
   const landscapes = CAFE_PHOTOS.filter((p) => p.aspectRatio > 1.2);
@@ -54,21 +68,18 @@ export const SpacesTour: React.FC = () => {
     portraits[7],
   ].filter(Boolean);
 
-  const renderTile = (photo: CafePhoto, idx: number, extraClassName = '', style?: React.CSSProperties) => {
+  const renderTile = (photo: CafePhoto, extraClassName = '', style?: React.CSSProperties) => {
     const globalIndex = CAFE_PHOTOS.findIndex((p) => p.id === photo.id);
     return (
-      <motion.button
+      <button
         key={photo.id}
         type="button"
-        onClick={() => setActiveIndex(globalIndex)}
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{
-          duration: 0.65,
-          delay: Math.min(idx * 0.06, 0.3),
-          ease: [0.22, 1, 0.36, 1],
+        onClick={() => {
+          preloadAround(globalIndex);
+          setActiveIndex(globalIndex);
         }}
+        onMouseEnter={() => preloadAround(globalIndex)}
+        onFocus={() => preloadAround(globalIndex)}
         style={style}
         aria-label={`View ${photo.caption}`}
         className={`group relative overflow-hidden bg-beverages-bg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-deep focus-visible:ring-offset-2 focus-visible:ring-offset-alabaster ${extraClassName}`}
@@ -76,7 +87,8 @@ export const SpacesTour: React.FC = () => {
         <img
           src={photo.image}
           alt={photo.alt}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           className="h-full w-full object-cover object-center transition-transform duration-700 ease-ceramic group-hover:scale-[1.045]"
         />
         {/* Subtle editorial caption scrim revealed on hover */}
@@ -94,7 +106,7 @@ export const SpacesTour: React.FC = () => {
             <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.5]" />
           </span>
         </div>
-      </motion.button>
+      </button>
     );
   };
 
@@ -128,14 +140,14 @@ export const SpacesTour: React.FC = () => {
           </a>
         </div>
 
-        {/* Desktop: 3 justified editorial rows — every photo stays at its exact natural aspect ratio */}
+        {/* Desktop: 3 justified editorial rows — every photo paints eagerly at its exact natural aspect ratio */}
         <div className="hidden md:flex flex-col gap-4 lg:gap-5">
           {GALLERY_ROWS.map((rowNum) => {
             const rowPhotos = CAFE_PHOTOS.filter((p) => p.row === rowNum);
             return (
               <div key={rowNum} className="flex w-full gap-4 lg:gap-5">
-                {rowPhotos.map((photo, idx) =>
-                  renderTile(photo, idx + (rowNum - 1) * 2, 'min-w-0', {
+                {rowPhotos.map((photo) =>
+                  renderTile(photo, 'min-w-0', {
                     flex: `${photo.aspectRatio} 1 0%`,
                     aspectRatio: `${photo.aspectRatio}`,
                   })
@@ -147,11 +159,10 @@ export const SpacesTour: React.FC = () => {
 
         {/* Mobile: Balanced 2-column grid with full-width landscapes and paired portraits */}
         <div className="grid grid-cols-2 gap-3 md:hidden">
-          {mobileOrdered.map((photo, idx) => {
+          {mobileOrdered.map((photo) => {
             const isLandscape = photo.aspectRatio > 1.2;
             return renderTile(
               photo,
-              idx,
               isLandscape ? 'col-span-2 aspect-[3/2] w-full' : 'aspect-[4/5] w-full'
             );
           })}
@@ -162,7 +173,7 @@ export const SpacesTour: React.FC = () => {
         </p>
       </div>
 
-      {/* Editorial full-screen lightbox */}
+      {/* Editorial full-screen lightbox — immediate image paint with preloaded adjacent slides */}
       <AnimatePresence>
         {activePhoto && activeIndex !== null && (
           <motion.div
@@ -172,7 +183,7 @@ export const SpacesTour: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={handleClose}
             className="fixed inset-0 z-[90] bg-espresso/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
           >
@@ -201,7 +212,7 @@ export const SpacesTour: React.FC = () => {
               </button>
             </div>
 
-            {/* Center image with prev/next buttons */}
+            {/* Center image with prev/next buttons — no opacity:0 delay gate */}
             <div className="relative flex-1 flex items-center justify-center my-4 min-h-0">
               <button
                 type="button"
@@ -210,22 +221,24 @@ export const SpacesTour: React.FC = () => {
                   handlePrev();
                 }}
                 aria-label="Previous photograph"
-                className="absolute left-0 sm:left-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-cream/25 bg-espresso/50 text-ink-cream hover:border-bronze-light hover:text-bronze-light transition-colors"
+                className="absolute left-0 sm:left-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-cream/25 bg-espresso/60 text-ink-cream hover:border-bronze-light hover:text-bronze-light transition-colors"
               >
                 <ChevronLeft className="h-5 w-5 stroke-[1.5]" />
               </button>
 
-              <motion.img
-                key={activePhoto.id}
-                src={activePhoto.image}
-                alt={activePhoto.alt}
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              <div
                 onClick={(e) => e.stopPropagation()}
-                className="max-h-full max-w-[calc(100%-6rem)] object-contain shadow-2xl"
-              />
+                className="relative flex items-center justify-center max-h-full max-w-[calc(100%-6rem)] bg-[#2A2521]"
+              >
+                <img
+                  key={activePhoto.id}
+                  src={activePhoto.lightboxImage}
+                  alt={activePhoto.alt}
+                  loading="eager"
+                  decoding="sync"
+                  className="max-h-[75vh] max-w-full object-contain shadow-2xl"
+                />
+              </div>
 
               <button
                 type="button"
@@ -234,7 +247,7 @@ export const SpacesTour: React.FC = () => {
                   handleNext();
                 }}
                 aria-label="Next photograph"
-                className="absolute right-0 sm:right-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-cream/25 bg-espresso/50 text-ink-cream hover:border-bronze-light hover:text-bronze-light transition-colors"
+                className="absolute right-0 sm:right-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-cream/25 bg-espresso/60 text-ink-cream hover:border-bronze-light hover:text-bronze-light transition-colors"
               >
                 <ChevronRight className="h-5 w-5 stroke-[1.5]" />
               </button>

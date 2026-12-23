@@ -53,7 +53,7 @@ export const SIGNATURE_ITEMS: SignatureItem[] = [
     name: 'Coconut Cloud Cold Brew',
     price: '₹350',
     note: '18-hr cold brew, whipped coconut-vanilla foam',
-    image: '/images/real-coconut-cloud.png',
+    image: '/images/real-coconut-cloud.webp',
     alt: 'Real Coconut Cloud Cold Brew topped with whipped coconut-vanilla foam in a ribbed rocks glass at The Loma',
     category: 'The Loma Signatures',
   },
@@ -64,7 +64,7 @@ export const SIGNATURE_ITEMS: SignatureItem[] = [
     name: 'Classic Hot Chocolate',
     price: '₹320',
     note: 'In-house Belgian dark chocolate ganache',
-    image: '/images/real-hot-chocolate.png',
+    image: '/images/real-hot-chocolate.webp',
     alt: 'Real Classic Hot Chocolate served beside The Loma engraved terracotta planter',
     category: 'Hot Chocolates',
   },
@@ -75,7 +75,7 @@ export const SIGNATURE_ITEMS: SignatureItem[] = [
     name: 'Silky House Latte',
     price: '₹240',
     note: 'Espresso & steamed milk in olive-sage stoneware',
-    image: '/images/real-latte-sage.png',
+    image: '/images/real-latte-sage.webp',
     alt: 'Real hot latte with rosetta latte art in a speckled olive-sage ceramic cup at The Loma',
     category: 'Classic Hot Coffee',
   },
@@ -86,37 +86,38 @@ export const SIGNATURE_ITEMS: SignatureItem[] = [
     name: 'Mocha Frappe',
     price: '₹350',
     note: 'Blended Belgian chocolate, whipped cream & shavings',
-    image: '/images/real-mocha-frappe.png',
+    image: '/images/real-mocha-frappe.webp',
     alt: 'Real iced Mocha Frappe topped with whipped cream and dark chocolate shavings on a walnut tray',
     category: 'Frappes',
   },
   {
-    id: 'sig-citrus-cooler',
-    menuItemId: 'classic-lemonade',
-    chapterId: 'beverages',
-    name: 'House Coolers',
-    price: '₹260+',
-    note: 'Refreshing citrus & spiced-rim house pours',
-    image: '/images/real-citrus-cooler.png',
-    alt: 'Real golden iced citrus cooler with spiced rim in a short ribbed glass at The Loma',
-    category: 'Coolers',
+    id: 'sig-pesto-panini',
+    menuItemId: 'grilled-pesto-multigrain-panini',
+    chapterId: 'food',
+    name: 'Grilled Pesto Multigrain Panini',
+    price: '₹280',
+    note: 'Fresh basil pesto, crisp banana chips & house dips',
+    image: '/images/gallery/gallery-panini-plate.webp',
+    alt: 'Seeded multigrain grilled panini served with crisp banana chips, green chutney, and spiced house dip at The Loma',
+    category: 'Between Breads',
   },
   {
-    id: 'sig-evenings',
-    menuItemId: 'vietnamese-phin-coffee',
-    chapterId: 'beverages',
-    name: 'The Loma After Dusk',
-    price: '10–11 PM',
-    note: 'Warm fairy lights, rattan glow & late pours',
-    image: '/images/real-evening-hall.png',
-    alt: 'Real evening interior view of The Loma lit by warm fairy lights and rattan pendants',
-    category: 'Atmosphere',
+    id: 'sig-spinach-luxe',
+    menuItemId: 'spinach-luxe-bowl',
+    chapterId: 'more',
+    name: 'Spinach Luxe Bowl',
+    price: '₹375',
+    note: 'Charred peri peri paneer in velvety spinach gravy',
+    image: '/images/gallery/gallery-paneer-bowl.webp',
+    alt: 'Grilled peri peri paneer arranged over velvety green spinach gravy in a speckled sage ceramic bowl at The Loma',
+    category: 'Bowls',
   },
 ];
 
 export interface CafePhoto {
   id: string;
   image: string;
+  lightboxImage: string;
   alt: string;
   caption: string;
   category: 'Spaces' | 'Coffee' | 'Kitchen' | 'Details';
@@ -128,7 +129,8 @@ export const CAFE_PHOTOS: CafePhoto[] = [
   // Row 1 — Signature Spaces & Evening Glow
   {
     id: 'photo-main-hall',
-    image: '/images/gallery/gallery-main-hall.jpg',
+    image: '/images/gallery/gallery-main-hall.webp',
+    lightboxImage: '/images/gallery/gallery-main-hall-lg.webp',
     alt: 'The Loma main hall at dusk with rattan pendants, arched wooden shutter art, and terracotta lounge seating',
     caption: 'Main Hall · Evening Glow',
     category: 'Spaces',
@@ -137,7 +139,8 @@ export const CAFE_PHOTOS: CafePhoto[] = [
   },
   {
     id: 'photo-exterior-sign',
-    image: '/images/gallery/gallery-exterior-sign.jpg',
+    image: '/images/gallery/gallery-exterior-sign.webp',
+    lightboxImage: '/images/gallery/gallery-exterior-sign-lg.webp',
     alt: 'Lit storefront sign reading The Loma Cafe and Kitchen beneath warm fairy lights',
     caption: 'Storefront at Dusk',
     category: 'Spaces',
@@ -146,7 +149,8 @@ export const CAFE_PHOTOS: CafePhoto[] = [
   },
   {
     id: 'photo-mezzanine-loft',
-    image: '/images/gallery/gallery-mezzanine-loft.jpg',
+    image: '/images/gallery/gallery-mezzanine-loft.webp',
+    lightboxImage: '/images/gallery/gallery-mezzanine-loft-lg.webp',
     alt: 'Upstairs mezzanine loft seating with cane chairs, oak tables, and minimalist wall hoops',
     caption: 'Upstairs Mezzanine Loft',
     category: 'Spaces',
@@ -157,7 +161,8 @@ export const CAFE_PHOTOS: CafePhoto[] = [
   // Row 2 — Coffee Bar, Craft & Signature Pasta
   {
     id: 'photo-pasta-glass',
-    image: '/images/gallery/gallery-pasta-glass.jpg',
+    image: '/images/gallery/gallery-pasta-glass.webp',
+    lightboxImage: '/images/gallery/gallery-pasta-glass-lg.webp',
     alt: 'Signature pasta presented beneath an inverted wine glass dusted with grated cheese and garlic bread',
     caption: 'Signature Glass Pasta',
     category: 'Kitchen',
@@ -166,7 +171,8 @@ export const CAFE_PHOTOS: CafePhoto[] = [
   },
   {
     id: 'photo-coffee-bar',
-    image: '/images/gallery/gallery-coffee-bar.jpg',
+    image: '/images/gallery/gallery-coffee-bar.webp',
+    lightboxImage: '/images/gallery/gallery-coffee-bar-lg.webp',
     alt: 'The Loma terracotta coffee counter with brass lettering, slatted wood ceiling, and Life happens Coffee helps quote',
     caption: 'The Terracotta Coffee Bar',
     category: 'Coffee',
@@ -175,7 +181,8 @@ export const CAFE_PHOTOS: CafePhoto[] = [
   },
   {
     id: 'photo-stairwell-art',
-    image: '/images/gallery/gallery-stairwell-art.jpg',
+    image: '/images/gallery/gallery-stairwell-art.webp',
+    lightboxImage: '/images/gallery/gallery-stairwell-art-lg.webp',
     alt: 'Stairwell gallery wall featuring circular coffee brewing method sketches beneath woven rattan pendants',
     caption: 'Brewing Rituals Wall',
     category: 'Details',
@@ -184,7 +191,8 @@ export const CAFE_PHOTOS: CafePhoto[] = [
   },
   {
     id: 'photo-bar-banquette',
-    image: '/images/gallery/gallery-bar-banquette.jpg',
+    image: '/images/gallery/gallery-bar-banquette.webp',
+    lightboxImage: '/images/gallery/gallery-bar-banquette-lg.webp',
     alt: 'Terracotta banquette seating facing the espresso bar under slatted timber ceiling',
     caption: 'Bar & Banquette Corner',
     category: 'Spaces',
@@ -195,7 +203,8 @@ export const CAFE_PHOTOS: CafePhoto[] = [
   // Row 3 — Small Plates, Panini & Garden Patio
   {
     id: 'photo-paneer-bowl',
-    image: '/images/gallery/gallery-paneer-bowl.jpg',
+    image: '/images/gallery/gallery-paneer-bowl.webp',
+    lightboxImage: '/images/gallery/gallery-paneer-bowl-lg.webp',
     alt: 'Charred paneer steaks arranged radially over green spinach pesto mash in a speckled sage ceramic bowl with golden dip',
     caption: 'Charred Paneer & Greens',
     category: 'Kitchen',
@@ -204,7 +213,8 @@ export const CAFE_PHOTOS: CafePhoto[] = [
   },
   {
     id: 'photo-panini-plate',
-    image: '/images/gallery/gallery-panini-plate.jpg',
+    image: '/images/gallery/gallery-panini-plate.webp',
+    lightboxImage: '/images/gallery/gallery-panini-plate-lg.webp',
     alt: 'Multigrain grilled panini topped with seeds and cherry tomatoes served with crisp banana chips and two house dips',
     caption: 'Multigrain Grilled Panini',
     category: 'Kitchen',
@@ -213,7 +223,8 @@ export const CAFE_PHOTOS: CafePhoto[] = [
   },
   {
     id: 'photo-tasting-table',
-    image: '/images/gallery/gallery-tasting-table.jpg',
+    image: '/images/gallery/gallery-tasting-table.webp',
+    lightboxImage: '/images/gallery/gallery-tasting-table-lg.webp',
     alt: 'Overhead view of oak table lined with colorful house dips and tasting bowls in front of The Loma terracotta partition',
     caption: 'House Tasting Table',
     category: 'Kitchen',
@@ -222,7 +233,8 @@ export const CAFE_PHOTOS: CafePhoto[] = [
   },
   {
     id: 'photo-outdoor-patio',
-    image: '/images/gallery/gallery-outdoor-patio.jpg',
+    image: '/images/gallery/gallery-outdoor-patio.webp',
+    lightboxImage: '/images/gallery/gallery-outdoor-patio-lg.webp',
     alt: 'Outdoor patio seating beneath palm trees and canvas umbrella with woven chairs',
     caption: 'Garden Patio Seating',
     category: 'Spaces',
@@ -255,7 +267,7 @@ export const GUEST_QUOTES: GuestQuote[] = [
     id: 'q1',
     quote:
       'Walked in for a quick coffee and stayed two hours. The warm lighting, the rattan pendants, and that quiet mezzanine corner make it feel miles away from the Market Yard rush.',
-    author: 'Pune Regular',
+    author: 'Ajit D. Thite',
     detail: 'Verified Google Review',
     dishNote: 'Grilled Pesto Multigrain Panini · Iced Matcha Latte',
   },
@@ -263,7 +275,7 @@ export const GUEST_QUOTES: GuestQuote[] = [
     id: 'q2',
     quote:
       'Finally a pure-veg cafe where Jain and Vegan dishes feel genuinely thoughtfully crafted instead of an afterthought. The Pink Sauce pasta and Khari Bruschetta are staples for our table.',
-    author: 'Neighborhood Guest',
+    author: 'Lujain Mohammed',
     detail: 'Verified Google Review',
     dishNote: 'Pink Sauce Pasta · Khari Bruschetta',
   },
@@ -271,7 +283,7 @@ export const GUEST_QUOTES: GuestQuote[] = [
     id: 'q3',
     quote:
       'Premal and the team have built such genuinely welcoming energy here. Easily one of the smoothest Vietnamese Phin coffees in this part of Pune, served in the prettiest sage ceramics.',
-    author: 'Weekend Visitor',
+    author: 'Sudha Jain',
     detail: 'Verified Google Review',
     dishNote: 'The Vietnamese Phin · Coconut Cloud Cold Brew',
   },

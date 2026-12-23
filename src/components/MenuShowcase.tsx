@@ -14,6 +14,8 @@ interface MenuShowcaseProps {
   activeChapterId: ChapterId;
   onChapterChange: (chapterId: ChapterId) => void;
   highlightedItemId: string | null;
+  highlightSeq: number;
+  onScrollToElement?: (el: HTMLElement) => void;
   onClearHighlight: () => void;
 }
 
@@ -86,6 +88,8 @@ export const MenuShowcase: React.FC<MenuShowcaseProps> = ({
   activeChapterId,
   onChapterChange,
   highlightedItemId,
+  highlightSeq,
+  onScrollToElement,
   onClearHighlight,
 }) => {
   const [dietaryFilter, setDietaryFilter] = useState<DietaryFilter>('ALL');
@@ -96,25 +100,41 @@ export const MenuShowcase: React.FC<MenuShowcaseProps> = ({
     [activeChapterId]
   );
 
-  // Scroll cleanly to highlighted menu item after chapter switch
+  // Clear filters/search & scroll cleanly to the exact highlighted dish row after chapter switch
   useEffect(() => {
-    if (!highlightedItemId) return;
-    const timer = window.setTimeout(() => {
+    if (!highlightedItemId || highlightSeq === 0) return;
+    setDietaryFilter('ALL');
+    setSearchQuery('');
+
+    let attempts = 0;
+    let pollTimer = 0;
+    const tryScroll = () => {
       const el = document.getElementById(`menu-item-${highlightedItemId}`);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (onScrollToElement) {
+          onScrollToElement(el);
+        } else {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
       }
-    }, 320);
+      if (attempts < 10) {
+        attempts += 1;
+        pollTimer = window.setTimeout(tryScroll, 80);
+      }
+    };
 
+    const startTimer = window.setTimeout(tryScroll, 380);
     const clearTimer = window.setTimeout(() => {
       onClearHighlight();
-    }, 4200);
+    }, 2600);
 
     return () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(startTimer);
+      window.clearTimeout(pollTimer);
       window.clearTimeout(clearTimer);
     };
-  }, [highlightedItemId, activeChapterId, onClearHighlight]);
+  }, [highlightedItemId, highlightSeq, activeChapterId, onScrollToElement, onClearHighlight]);
 
   // Automatically reset dietary filter when switching to Beverages (no J/V/R tags on printed drinks menu)
   useEffect(() => {
@@ -376,7 +396,11 @@ export const MenuShowcase: React.FC<MenuShowcaseProps> = ({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search matcha, panini, pasta…"
                   aria-label="Search menu items"
-                  className="w-full bg-transparent text-[12.5px] font-light focus:outline-none placeholder:opacity-55"
+                  className={`w-full bg-transparent text-[12.5px] font-light focus:outline-none ${
+                    activeChapter.isDark
+                      ? 'placeholder:text-[#F7F1E8]/75'
+                      : 'placeholder:text-[#5C5148]/85'
+                  }`}
                   style={{ color: activeChapter.textColor }}
                 />
                 {searchQuery && (
@@ -524,14 +548,17 @@ export const MenuShowcase: React.FC<MenuShowcaseProps> = ({
                           <li
                             key={item.id}
                             id={`menu-item-${item.id}`}
-                            className={`py-4 border-b transition-all duration-500 ${
+                            className={`scroll-mt-28 py-4 border-b transition-all duration-500 ${
                               isHighlighted
                                 ? activeChapter.isDark
-                                  ? 'px-3 -mx-3 rounded-md bg-white/10 ring-1 ring-bronze-light/70'
-                                  : 'px-3 -mx-3 rounded-md bg-terracotta/10 ring-1 ring-terracotta/60'
+                                  ? 'px-3 -mx-3 rounded-md bg-bronze/20 ring-1 ring-bronze-light/85 shadow-[0_0_24px_rgba(215,180,138,0.22)] animate-pulse'
+                                  : 'px-3 -mx-3 rounded-md bg-terracotta/14 ring-1 ring-terracotta/75 shadow-[0_0_24px_rgba(184,90,58,0.18)] animate-pulse'
                                 : ''
                             }`}
-                            style={{ borderColor: activeChapter.dividerColor }}
+                            style={{
+                              borderColor: activeChapter.dividerColor,
+                              animationIterationCount: isHighlighted ? 2 : undefined,
+                            }}
                           >
                             <div className="flex items-baseline justify-between gap-4">
                               <div className="flex flex-wrap items-center gap-2">

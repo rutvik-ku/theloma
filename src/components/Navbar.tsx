@@ -22,7 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReserve }) => {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 60);
+      setScrolled(window.scrollY > 40);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -45,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReserve }) => {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-ceramic ${
           scrolled
-            ? 'bg-cream/92 backdrop-blur-md border-b border-espresso/10 py-3.5'
+            ? 'bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#1F1B18]/12 shadow-[0_2px_18px_rgba(31,27,24,0.06)] py-3.5'
             : 'bg-transparent border-b border-transparent py-5 md:py-6'
         }`}
       >
@@ -68,8 +68,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReserve }) => {
                 href={link.href}
                 className={`text-[12.5px] font-medium tracking-[0.08em] uppercase transition-colors duration-300 relative group ${
                   scrolled
-                    ? 'text-ink-dark/80 hover:text-terracotta-deep'
-                    : 'text-ink-cream/90 hover:text-bronze-light'
+                    ? 'text-[#1F1B18] hover:text-terracotta-deep'
+                    : 'text-ink-cream/95 hover:text-bronze-light'
                 }`}
               >
                 {link.label}

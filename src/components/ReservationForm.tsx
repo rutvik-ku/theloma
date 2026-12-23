@@ -24,6 +24,18 @@ function getTodayISO(): string {
   return `${y}-${m}-${d}`;
 }
 
+function formatReservationDate(iso: string): string {
+  const parts = iso.split('-').map(Number);
+  if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) return iso;
+  const [year, month, day] = parts;
+  const localDate = new Date(year, month - 1, day);
+  return new Intl.DateTimeFormat('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(localDate);
+}
+
 export const ReservationForm: React.FC<ReservationFormProps> = ({
   compact = false,
 }) => {
@@ -42,8 +54,9 @@ export const ReservationForm: React.FC<ReservationFormProps> = ({
     setSubmitted(true);
   };
 
+  const formattedDate = formatReservationDate(form.date);
   const whatsappText = encodeURIComponent(
-    `Hi The Loma! I'd like to reserve a table.\n• Name: ${form.name}\n• Phone: ${form.phone}\n• Date: ${form.date}\n• Time: ${form.time}\n• Guests: ${form.guests}${
+    `Hi The Loma! I'd like to reserve a table.\n• Name: ${form.name}\n• Phone: ${form.phone}\n• Date: ${formattedDate}\n• Time: ${form.time}\n• Guests: ${form.guests}${
       form.note ? `\n• Note: ${form.note}` : ''
     }`
   );
@@ -76,7 +89,7 @@ export const ReservationForm: React.FC<ReservationFormProps> = ({
               Date &amp; Time
             </dt>
             <dd className="mt-0.5 text-ink-dark tabular-nums">
-              {form.date} · {form.time}
+              {formattedDate} · {form.time}
             </dd>
           </div>
           <div>

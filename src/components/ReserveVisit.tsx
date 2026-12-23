@@ -20,7 +20,7 @@ export const ReserveVisit: React.FC = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left: Tactile Reservation Form */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -38,6 +38,15 @@ export const ReserveVisit: React.FC = () => {
               </p>
             </div>
             <ReservationForm />
+            <div className="mt-7 pt-5 border-t border-espresso/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] font-light text-ink-muted">
+              <span>Groups of 8 or more? Please call ahead so we can arrange seating.</span>
+              <a
+                href={CAFE_INFO.phoneHref}
+                className="font-medium text-terracotta-deep hover:text-espresso transition-colors tabular-nums shrink-0"
+              >
+                {CAFE_INFO.phoneDisplay}
+              </a>
+            </div>
           </motion.div>
 
           {/* Right: Visit Card & Styled Market Yard Preview */}
@@ -139,15 +148,21 @@ export const ReserveVisit: React.FC = () => {
               </div>
             </div>
 
-            {/* Styled architectural Pune location preview card */}
+            {/* Styled architectural Pune location preview card — interactive Google Maps link */}
             <div className="relative z-10 mt-9 pt-6 border-t border-ink-cream/15">
-              <div className="relative rounded-sm border border-bronze/25 bg-[#26221E] p-5 overflow-hidden">
+              <a
+                href={CAFE_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open The Loma in Google Maps"
+                className="group block relative rounded-sm border border-bronze/25 bg-[#26221E] p-5 overflow-hidden cursor-pointer transition-all duration-300 ease-ceramic hover:border-bronze-light/65 hover:bg-[#2C2722]"
+              >
                 <svg
                   viewBox="0 0 320 90"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
-                  className="absolute inset-0 h-full w-full opacity-20"
+                  className="absolute inset-0 h-full w-full opacity-20 transition-opacity duration-300 group-hover:opacity-30"
                 >
                   <path d="M0 30H320M0 62H320M75 0V90M170 0V90M255 0V90" stroke="#C29B6B" strokeWidth="0.7" />
                   <path d="M25 85L170 42L305 15" stroke="#D7B48A" strokeWidth="1.2" strokeDasharray="3 4" />
@@ -158,13 +173,13 @@ export const ReserveVisit: React.FC = () => {
                     <p className="text-[10px] tracking-[0.22em] uppercase text-bronze-light">
                       Market Yard · 411037
                     </p>
-                    <p className="font-serif text-[20px] text-ink-cream leading-snug mt-0.5">
+                    <p className="font-serif text-[20px] text-ink-cream leading-snug mt-0.5 group-hover:text-bronze-light transition-colors">
                       Kanchanganga Society
                     </p>
                   </div>
-                  <span className="h-3 w-3 rounded-full bg-terracotta ring-4 ring-terracotta/30 shrink-0" />
+                  <span className="h-3 w-3 rounded-full bg-terracotta ring-4 ring-terracotta/30 shrink-0 transition-transform duration-300 ease-ceramic group-hover:scale-125 group-hover:ring-terracotta/45" />
                 </div>
-              </div>
+              </a>
 
               <a
                 href={CAFE_INFO.mapsUrl}

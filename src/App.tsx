@@ -18,6 +18,7 @@ function App() {
   const [reserveOpen, setReserveOpen] = useState(false);
   const [activeChapterId, setActiveChapterId] = useState<ChapterId>('beverages');
   const [highlightedItemId, setHighlightedItemId] = useState<string | null>(null);
+  const [highlightSeq, setHighlightSeq] = useState(0);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -86,13 +87,14 @@ function App() {
   const handleJumpToMenuItem = useCallback((chapterId: ChapterId, itemId: string) => {
     setActiveChapterId(chapterId);
     setHighlightedItemId(itemId);
-    const menuSection = document.getElementById('menu');
-    if (menuSection) {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(menuSection, { offset: -64, duration: 1.15 });
-      } else {
-        menuSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    setHighlightSeq((s) => s + 1);
+  }, []);
+
+  const handleScrollToElement = useCallback((el: HTMLElement) => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(el, { offset: -148, duration: 0.9 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }, []);
 
@@ -115,6 +117,8 @@ function App() {
           activeChapterId={activeChapterId}
           onChapterChange={setActiveChapterId}
           highlightedItemId={highlightedItemId}
+          highlightSeq={highlightSeq}
+          onScrollToElement={handleScrollToElement}
           onClearHighlight={handleClearHighlight}
         />
         <SpacesTour />
