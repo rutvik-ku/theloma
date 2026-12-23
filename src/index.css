@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #F4EFE6;
+  --alabaster: #FAF7F2;
+  --beverages-bg: #EAE0D5;
+  --terracotta: #B85A3A;
+  --terracotta-deep: #9E3C2B;
+  --sage: #5D6B52;
+  --sage-soft: #DDE3D7;
+  --espresso: #1F1B18;
+  --charcoal-olive: #2A2A27;
+  --bronze: #C29B6B;
+  --ink-dark: #241F1C;
+  --ink-muted: #6B6158;
+  --ink-cream: #F7F1E8;
+}
+
+@layer base {
+  html {
+    background-color: var(--cream);
+    color: var(--ink-dark);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--cream);
+    color: var(--ink-dark);
+  }
+
+  ::selection {
+    background-color: rgba(184, 90, 58, 0.22);
+    color: var(--espresso);
+  }
+}
+
+/* Whisper-subtle fixed lime-wash plaster grain overlay — GPU-isolated so scroll never repaints noise */
+.plaster-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  transform: translateZ(0);
+  contain: strict;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 240px 240px;
+}
+
+/* Tactile tabular numbers for ₹ prices and kcal values */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vertical printed-menu chapter label */
+.vertical-chapter-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EAE0D5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(31, 27, 24, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(158, 60, 43, 0.55);
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide scrollbars on horizontal pill rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
